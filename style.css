@@ -179,10 +179,10 @@ a {
   max-width: 38rem;
 }
 
-.newsletter .signup-note {
-  margin-top: 1.25rem !important;
-  color: rgb(255 255 255 / 70%);
-  font-size: 0.875rem;
+.newsletter .ml-embedded {
+  width: min(100%, 38rem);
+  margin: 1.5rem auto 0;
+  text-align: left;
 }
 
 .site-footer {
