@@ -68,16 +68,44 @@ a {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   min-height: min(810px, 100svh);
   min-height: min(810px, 100vh);
   align-items: center;
+  overflow: hidden;
   padding: 8rem var(--page-gutter);
   color: var(--white);
-  background: var(--purple) url("assets/hero-book.png") center / cover no-repeat;
+  background: var(--purple);
+}
+
+.hero::before {
+  position: absolute;
+  z-index: 0;
+  inset: -6%;
+  background: url("assets/hero-book.png") center / cover no-repeat;
+  content: "";
+  animation: hero-swirl 10s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  position: absolute;
+  z-index: 0;
+  inset: -25%;
+  background:
+    radial-gradient(ellipse at 24% 58%, rgb(238 112 179 / 28%), transparent 48%),
+    radial-gradient(ellipse at 76% 38%, rgb(144 106 255 / 28%), transparent 52%);
+  content: "";
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  pointer-events: none;
+  animation: hero-glow 9s ease-in-out infinite alternate;
 }
 
 .hero-content {
+  position: relative;
+  z-index: 1;
   width: min(100%, 1200px);
   margin: 0 auto;
   text-align: center;
@@ -100,6 +128,44 @@ a {
   letter-spacing: -0.07em;
   line-height: 0.98;
   text-shadow: 0 2px 32px rgb(26 8 55 / 32%);
+  animation: title-pulse 4s ease-in-out infinite;
+}
+
+@keyframes hero-swirl {
+  from {
+    transform: scale(1.04) translate3d(-2.5%, -1%, 0);
+  }
+
+  to {
+    transform: scale(1.16) translate3d(2.5%, 1%, 0);
+  }
+}
+
+@keyframes hero-glow {
+  from {
+    transform: translateX(-6%) scale(0.96);
+    opacity: 0.55;
+  }
+
+  to {
+    transform: translateX(6%) scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+@keyframes title-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    text-shadow: 0 2px 32px rgb(26 8 55 / 32%);
+  }
+
+  50% {
+    transform: scale(1.018);
+    text-shadow:
+      0 4px 42px rgb(238 112 179 / 55%),
+      0 0 76px rgb(144 106 255 / 38%);
+  }
 }
 
 .tagline {
@@ -229,6 +295,9 @@ a {
     min-height: 78svh;
     min-height: 78vh;
     padding-block: 7rem 4rem;
+  }
+
+  .hero::before {
     background-position: 54% center;
   }
 
@@ -263,5 +332,11 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero::before,
+  .hero::after,
+  .hero h1 {
+    animation: none;
   }
 }
