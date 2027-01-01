@@ -263,6 +263,22 @@ a {
   text-underline-offset: 0.3em;
 }
 
+.follow .contact-button {
+  display: table;
+  margin: 1.5rem auto 0;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--white);
+  background: var(--ink);
+  text-decoration: none;
+}
+
+.follow .contact-button:hover {
+  color: var(--ink);
+  background: transparent;
+}
+
 .site-footer {
   display: flex;
   align-items: center;
